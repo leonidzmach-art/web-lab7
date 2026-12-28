@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chunky’z Food — здоровое питание</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Poppins:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="index.html"><img src="img/logo.jpg" alt="">Chunky’z Food</a>
+
+    <nav class="nav" aria-label="Приёмы пищи">
+        <a href="#breakfast">Завтрак</a>
+        <a href="#lunch">Обед</a>
+        <a href="#dinner">Ужин</a>
+    </nav>
+
+    <button class="lock" type="button" aria-label="Личный кабинет">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>
+    </button>
+
+    <details class="menu">
+      <summary aria-label="Меню"><span></span><span></span><span></span><span></span></summary>
+      <nav aria-label="Меню">
+        <a href="#breakfast">Завтрак</a>
+        <a href="#lunch">Обед</a>
+        <a href="#dinner">Ужин</a>
+      </nav>
+    </details>
+  </header>
+
+  <main class="hero">
+    <section class="intro" aria-labelledby="title">
+      <div class="intro-text">
+        <h1 id="title">Утоли голод</h1>
+        <p>у нас вы можете вкусно и полезно подкрепиться за небольшую стоимость. Вкусно – не значит вредно.</p>
+      </div>
+      <button class="order" type="button">Заказать</button>
+    </section>
+
+    <section class="orbit" aria-label="Наши блюда">
+      <img class="main-dish" src="img/steak.jpg" alt="Стейк с брокколи, картофелем и помидорами">
+      <ul class="plates">
+          <li class="plate" style="--x: 23.8%; --y: 14.5%"><img src="img/chicken.jpg" alt="Курица с фасолью и рисом"></li>
+          <li class="plate" style="--x: 50.2%; --y: 7.7%"><img src="img/steak.jpg" alt="Стейк с брокколи"></li>
+          <li class="plate" style="--x: 76.5%; --y: 15.8%"><img src="img/salmon-asparagus.jpg" alt="Лосось со спаржей"></li>
+          <li class="plate" style="--x: 90.2%; --y: 35.0%"><img src="img/asparagus.jpg" alt="Лосось на спарже"></li>
+          <li class="plate" style="--x: 88.2%; --y: 61.4%"><img src="img/steak.jpg" alt="Стейк с овощами"></li>
+          <li class="plate" style="--x: 73.0%; --y: 83.8%"><img src="img/chicken.jpg" alt="Курица с овощами"></li>
+          <li class="plate" style="--x: 45.8%; --y: 91.2%"><img src="img/salmon-salad.jpg" alt="Салат с лососем"></li>
+          <li class="plate" style="--x: 20.9%; --y: 83.6%"><img src="img/salmon-greens.jpg" alt="Лосось с зеленью"></li>
+          <li class="plate" style="--x: 7.6%; --y: 64.8%"><img src="img/salmon-greens.jpg" alt="Зелёный салат с лососем"></li>
+          <li class="plate" style="--x: 6.7%; --y: 36.1%"><img src="img/salmon-salad.jpg" alt="Лосось с овощным салатом"></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

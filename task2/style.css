@@ -1,0 +1,215 @@
+/* Размеры взяты из трёх фреймов макета: 1280×720, 834×1194, 390×735.
+   --k — масштаб относительно ширины фрейма. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --orange: #de884e;
+  --k: min(1px, 0.078125vw);
+  --cx: 224; --cy: -98; --r: 588;
+}
+
+body {
+  min-height: 100vh;
+  /* большой оранжевый круг: центр и радиус свои для каждого фрейма */
+  background:
+    radial-gradient(
+      circle at calc(50% + var(--cx) * var(--k)) calc(var(--cy) * var(--k)),
+      var(--orange) calc(var(--r) * var(--k)),
+      transparent calc(var(--r) * var(--k) + 1px)
+    ) no-repeat,
+    #fff;
+  color: #111;
+  font-family: "Open Sans", Arial, sans-serif;
+}
+
+/* ---------- шапка ---------- */
+.header {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: 100%;
+  max-width: 1280px;
+  height: calc(92 * var(--k));
+  display: flex;
+  align-items: center;
+  padding: 0 calc(99 * var(--k));
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #333;
+  font: 500 20px/1 Poppins, Arial, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.logo img { width: 29px; height: 29px; }
+
+.nav { display: flex; gap: calc(64 * var(--k)); margin-left: calc(115 * var(--k)); }
+.nav a { color: #333; font-size: 16px; text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+
+.lock { margin-left: auto; background: none; border: 0; cursor: pointer; }
+.lock svg { width: 24px; height: 24px; fill: none; stroke: #222; stroke-width: 1.8; }
+
+.menu { display: none; margin-left: auto; position: relative; }
+.menu summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 30px;
+  padding: 5px 0;
+  list-style: none;
+  cursor: pointer;
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu span { width: 28px; height: 2px; background: #000; }
+.menu span:nth-child(odd) { width: 18px; }
+.menu nav {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 24px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.15);
+}
+.menu a { color: #333; text-decoration: none; }
+
+/* ---------- основной блок: компьютер ---------- */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: calc(57 * var(--k)) calc(70 * var(--k)) 0 calc(97 * var(--k));
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 36px;
+  width: 380px;
+  max-width: 34%;
+  margin-top: calc(232 * var(--k));
+}
+h1 { color: var(--orange); font-size: clamp(28px, calc(36 * var(--k)), 36px); font-weight: 400; line-height: 1.3; }
+p { margin-top: 14px; font-size: 14px; line-height: 22px; letter-spacing: 0.06em; }
+
+.order {
+  flex-shrink: 0;
+  width: 163px;
+  height: 50px;
+  border: 0;
+  border-radius: 25px;
+  background: var(--orange);
+  color: #fff;
+  font: 700 14px "Open Sans", Arial, sans-serif;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.order:hover { filter: brightness(0.93); }
+
+/* круг из тарелок: квадрат 660×660 из макета */
+.orbit {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(660 * var(--k));
+  aspect-ratio: 1;
+}
+
+/* пунктирная орбита */
+.orbit::before {
+  content: "";
+  position: absolute;
+  inset: 7.6%;
+  border: 2px dashed #9a4d1c;
+  border-radius: 50%;
+}
+
+.plates { list-style: none; }
+
+.plate {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 13.2%;
+  translate: -50% -50%;
+}
+
+.plate img, .main-dish {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.14);
+}
+
+.main-dish {
+  position: absolute;
+  left: 50%;
+  top: 56.2%;
+  width: 38.8%;
+  translate: -50% -50%;
+}
+
+/* ---------- планшет ---------- */
+@media (max-width: 1023px) {
+  :root { --k: min(1px, 0.1199vw); --cx: 431; --cy: -64; --r: 603; }
+
+  .header { height: calc(112 * var(--k)); padding: 0 calc(64 * var(--k)); max-width: calc(834 * var(--k)); }
+  .nav, .lock { display: none; }
+  .menu { display: block; }
+
+  .hero {
+    flex-direction: column;
+    align-items: center;
+    max-width: calc(834 * var(--k));
+    padding: calc(110 * var(--k)) 0 40px;
+  }
+  .orbit { order: -1; width: calc(660 * var(--k)); }
+  .main-dish { top: 48.3%; }
+
+  .intro {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    margin-top: calc(90 * var(--k));
+    padding: 0 calc(105 * var(--k)) 0 calc(101 * var(--k));
+  }
+  .intro-text { max-width: 380px; }
+}
+
+/* ---------- телефон ---------- */
+@media (max-width: 599px) {
+  :root { --k: min(1.4px, 0.2564vw); --cx: 412; --cy: -50; --r: 422; }
+
+  .header { height: calc(90 * var(--k)); padding: 0 calc(25 * var(--k)); max-width: none; }
+
+  .hero { max-width: none; padding: calc(74 * var(--k)) 0 32px; }
+
+  /* на телефоне в макете только большое блюдо */
+  .orbit { width: calc(256 * var(--k)); }
+  .orbit::before, .plates { display: none; }
+  .main-dish { position: static; width: 100%; translate: none; }
+
+  .intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    margin-top: calc(28 * var(--k));
+    padding: 0 calc(39 * var(--k));
+  }
+}
