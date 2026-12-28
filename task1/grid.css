@@ -1,0 +1,38 @@
+body {
+  display: grid;
+  grid-template-rows: minmax(114px, auto) 1fr minmax(114px, auto);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 258fr 538fr 256fr;
+  grid-template-areas: "nav section aside";
+  gap: 20px;
+  min-height: 464px;
+}
+
+.nav { grid-area: nav; }
+.aside { grid-area: aside; }
+
+.section {
+  grid-area: section;
+  display: grid;
+  grid-template-rows: auto minmax(62px, auto) minmax(200px, 1fr) minmax(62px, auto);
+  gap: 20px;
+  padding: 18px;
+}
+
+.page-header, .page-footer, .section-header, .article, .section-footer {
+  display: grid;
+  place-items: center;
+}
+
+@media (max-width: 768px) {
+  body { padding: 12px; }
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "nav" "section" "aside";
+  }
+}

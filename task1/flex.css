@@ -1,0 +1,23 @@
+body, .content, .section { display: flex; gap: 20px; }
+body, .section { flex-direction: column; }
+
+.page-header, .page-footer, .section-header, .article, .section-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-header, .page-footer { min-height: 114px; }
+.content { flex: 1; min-height: 464px; }
+.nav { flex: 258; }
+.section { flex: 538; padding: 18px; }
+.aside { flex: 256; }
+.section-header, .section-footer { min-height: 62px; }
+.article { flex: 1; min-height: 200px; }
+
+@media (max-width: 768px) {
+  body { padding: 12px; }
+  .content { flex-direction: column; }
+  .nav, .section, .aside { flex: none; }
+  .article { flex: none; }
+}
