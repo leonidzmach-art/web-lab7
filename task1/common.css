@@ -1,14 +1,31 @@
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* общее оформление для обоих вариантов: цвета, шрифт, отступы */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 body {
   min-height: 100vh;
-  padding: 24px;
+  padding: 20px;
   background: #333;
-  color: #fff;
-  font: 400 clamp(24px, 3vw, 40px)/1.2 Roboto, Arial, sans-serif;
+  color: white;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 32px;
+  text-align: center;
 }
 
-.block { background: #666; border-radius: 10px; }
-.inner { background: #999; border-radius: 10px; }
-.section-title { font: inherit; text-align: center; }
-.nav, .aside { text-align: center; padding: 24px 12px; }
+h1 {
+  font: inherit;
+}
+
+.block,
+.inner {
+  padding: 20px;
+  border-radius: 10px;
+  background: #666;
+}
+
+.inner {
+  background: #999;
+}
